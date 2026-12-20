@@ -1,4 +1,5 @@
 import React from 'react';
+import { fileName as baseName } from '../format';
 
 interface HeaderBarProps {
   fileName: string | null;
@@ -25,7 +26,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 }) => (
   <header className="header-bar">
     <h1 className="file-name" title={fileName ?? undefined}>
-      {fileName ? fileName.split(/[\\/]/).pop() : 'TraceGraph'}
+      {fileName ? baseName(fileName) : 'TraceGraph'}
     </h1>
     <div className="header-actions">
       <label className="toggle" title="Pause at each decision and guess what happens before seeing it">

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 extension/bundled/
+extension/README.md
 *.vsix
 __pycache__/
 .pytest_cache/

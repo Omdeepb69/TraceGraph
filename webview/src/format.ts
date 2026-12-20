@@ -6,6 +6,10 @@ const OBJECT_REFERENCE = /^<(\w+) object at 0x[0-9a-f]+>$/;
 const NOT_DATA = /^<(function|type|module|builtin_function_or_method|method|_\w+)\b/;
 const MAX_LENGTH = 28;
 
+export function fileName(path: string): string {
+  return path.split(/[\\/]/).pop() ?? path;
+}
+
 export function formatValue(value: any): string {
   if (value === null || value === undefined) return 'None';
   if (value === true) return 'True';

@@ -1,4 +1,5 @@
 import React from 'react';
+import { fileName } from '../format';
 import { SessionMetadata } from '../types';
 
 export interface SessionHistoryViewerProps {
@@ -69,7 +70,7 @@ export const SessionHistoryViewer: React.FC<SessionHistoryViewerProps> = ({
                 <div className="session-info-main">
                   <div className="session-top-line">
                     <span className="session-file" title={sess.targetFile}>
-                      {sess.targetFile || 'script.py'}
+                      {fileName(sess.targetFile || 'script.py')}
                     </span>
                     <span className={`session-status-badge ${statusClass}`}>
                       {sess.status?.toUpperCase() || 'COMPLETED'}

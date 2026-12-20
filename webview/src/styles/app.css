@@ -11,12 +11,13 @@
   --hc-border: var(--vscode-contrastBorder, transparent);
 
   --read: var(--vscode-charts-blue, light-dark(oklch(0.53 0.15 245), oklch(0.72 0.13 235)));
-  --write: var(--vscode-charts-orange, light-dark(oklch(0.58 0.16 50), oklch(0.77 0.14 65)));
+  /* VS Code's own orange is translucent, which would wash out text and outlines. */
+  --write: rgb(from var(--vscode-charts-orange, light-dark(oklch(0.58 0.16 50), oklch(0.77 0.14 65))) r g b / 1);
   --done: var(--vscode-charts-green, light-dark(oklch(0.52 0.13 150), oklch(0.75 0.14 150)));
   --danger: var(--vscode-errorForeground, light-dark(oklch(0.53 0.2 27), oklch(0.73 0.16 25)));
   /* Chart colours are tuned for shapes; text mixes in the foreground to stay readable. */
   --read-text: color-mix(in oklab, var(--read) 50%, var(--text));
-  --write-text: color-mix(in oklab, var(--write) 50%, var(--text));
+  --write-text: color-mix(in oklab, var(--write) 40%, var(--text));
   --done-text: color-mix(in oklab, var(--done) 50%, var(--text));
   --danger-text: color-mix(in oklab, var(--danger) 60%, var(--text));
   --focus: var(--vscode-focusBorder, var(--read));
@@ -47,6 +48,8 @@ body {
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 code, pre, kbd { font-family: var(--mono); font-size: 0.95em; }
+/* VS Code gives every webview its own inline-code colours, which would hide ours. */
+code { color: inherit; background: none; padding: 0; }
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.5; }
@@ -321,6 +324,9 @@ kbd { color: var(--muted); }
 @media (max-width: 760px) {
   .tracegraph-app { height: auto; min-height: 100vh; }
   .workspace { display: block; }
+  /* Lets the explanation stay in view while the whole panel scrolls. */
+  .stage-column { display: contents; }
+  .narration { position: sticky; top: 0; z-index: 2; }
   .stage { overflow: visible; }
   .side-panel { border-left: 0; border-top: 1px solid var(--line); }
   .side-content { max-height: 60vh; }

@@ -98,7 +98,8 @@
     "watch": "tsc -watch -p ./",
     "test": "node --test dist/test/*.test.js",
     "bundle": "npm run compile && node scripts/bundle.mjs",
-    "vscode:prepublish": "npm run bundle"
+    "vscode:prepublish": "npm run bundle",
+    "package": "npx --yes @vscode/vsce@3 package --skip-license --out tracegraph.vsix"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
@@ -111,5 +112,9 @@
       "supported": false,
       "description": "TraceGraph runs the Python file you are viewing."
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Omdeepb69/TraceGraph.git"
   }
 }

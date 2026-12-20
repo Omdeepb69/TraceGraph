@@ -226,5 +226,9 @@ None in progress.
 - Changed: see Phase 6. Engine fixes found on the way: results over the pipe buffer size always timed out; `deque` contents were recorded by reference, so every step showed the final state; infinity produced invalid JSON; DP cells and array pointers were guessed from variable names; stopping a replaced run could lose track of the new one.
 - Contracts changed on purpose, with their tests: `LinkedListRenderer` takes a merged scene and no longer draws orphans; the invented "Observed Complexity" hint is replaced by counts; the panel HTML loads the bundle; `PatternContext.ast_metadata` (never set) is now `roles`; comprehensions are no longer traced as separate functions.
 - Verified: 68 Python, 54 webview and 23 extension tests. In headless Chrome: light and dark, 320/768/1280 px, playback, predict mode, errors, reduced motion, text contrast under three editor palettes, the panel's real security policy. Engine on Python 3.10, 3.11 and 3.12.
-- Not verified: the panel's appearance inside VS Code itself, screen readers, Windows and macOS.
+- Not verified: screen readers, Windows and macOS.
 - Limitations: a 6,400-step trace takes several seconds and tens of megabytes, because each step repeats the whole call stack. The extension stops at 5,000 steps by default (`tracegraph.maxSteps`). Programs that call `input()` stop with `EOFError`. Every manual run saves its trace under `.tracegraph/sessions/` in the workspace.
+
+### 2026-12-20 — Packaged and tested as an installed extension
+- Changed: README with screenshots; `npm run package`; the explanation stays in view in narrow panels; VS Code's inline-code colours no longer cover ours; History shows file names instead of full paths.
+- Verified: the packaged `.vsix`, installed in VS Code 1.111 and driven by keyboard commands and panel clicks: all 12 examples, stepping, auto run, predict mode, playback, every tab, replaying a recording, errors, `input()` and an endless loop.

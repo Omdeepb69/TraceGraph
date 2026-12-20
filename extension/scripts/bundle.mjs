@@ -1,6 +1,6 @@
-/** Copies the engine, webview and examples into `bundled/`, so the extension can be packaged alone. */
+/** Copies the engine, webview, examples and README here, so the extension can be packaged alone. */
 import { execFileSync } from 'node:child_process';
-import { cpSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,3 +18,5 @@ const withoutCaches = { recursive: true, filter: (source) => !source.includes('_
 cpSync(join(repository, 'tracegraph_engine'), join(bundled, 'tracegraph_engine'), withoutCaches);
 cpSync(join(repository, 'examples'), join(bundled, 'examples'), withoutCaches);
 cpSync(join(repository, 'webview', 'dist', 'bundle'), join(bundled, 'webview'), { recursive: true });
+// vsce only accepts a README from inside the extension folder.
+copyFileSync(join(repository, 'README.md'), join(extension, 'README.md'));

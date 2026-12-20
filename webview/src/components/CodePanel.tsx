@@ -8,12 +8,21 @@ interface CodePanelProps {
   onSelectLine: (line: number) => void;
 }
 
+/** `scrollIntoView` would also scroll the page, dragging a narrow panel away from the drawing. */
+function revealWithin(box: Element, item: Element): void {
+  const outer = box.getBoundingClientRect();
+  const inner = item.getBoundingClientRect();
+  if (inner.top < outer.top) box.scrollTop += inner.top - outer.top;
+  else if (inner.bottom > outer.bottom) box.scrollTop += inner.bottom - outer.bottom;
+}
+
 /** The recorded source, shaded by how often each line has run so far. */
 export const CodePanel: React.FC<CodePanelProps> = ({ source, frames, step, onSelectLine }) => {
   const active = React.useRef<HTMLLIElement>(null);
   const currentLine = frames[step - 1]?.line_number;
   React.useEffect(() => {
-    active.current?.scrollIntoView({ block: 'nearest' });
+    const box = active.current?.closest('.side-content');
+    if (box && active.current) revealWithin(box, active.current);
   }, [currentLine]);
 
   const runs = new Map<number, number>();
