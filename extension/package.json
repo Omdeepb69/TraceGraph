@@ -1,0 +1,115 @@
+{
+  "name": "tracegraph-vscode",
+  "displayName": "TraceGraph — See your Python execute",
+  "description": "Offline execution-visualization engine for Python in VS Code",
+  "version": "0.1.0",
+  "publisher": "tracegraph",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Visualization",
+    "Debuggers",
+    "Education"
+  ],
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tracegraph.open",
+        "title": "TraceGraph: Open Examples"
+      },
+      {
+        "command": "tracegraph.run",
+        "title": "TraceGraph: Visualize Current File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tracegraph.stop",
+        "title": "TraceGraph: Stop Visualization",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "tracegraph.stepForward",
+        "title": "TraceGraph: Step Forward",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "tracegraph.stepBack",
+        "title": "TraceGraph: Step Backward",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "tracegraph.toggleAutoRun",
+        "title": "TraceGraph: Toggle Auto Run on Edit"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tracegraph.run",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tracegraph.stepForward",
+        "key": "alt+right",
+        "when": "tracegraph.active && editorLangId == python"
+      },
+      {
+        "command": "tracegraph.stepBack",
+        "key": "alt+left",
+        "when": "tracegraph.active && editorLangId == python"
+      }
+    ],
+    "configuration": {
+      "title": "TraceGraph",
+      "properties": {
+        "tracegraph.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Python 3.10+ interpreter to run files with. Leave empty to use `python3` (`python` on Windows)."
+        },
+        "tracegraph.timeoutSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "How long a program may run before it is stopped."
+        },
+        "tracegraph.maxSteps": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 100,
+          "maximum": 20000,
+          "description": "How many steps to record before stopping the program."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node --test dist/test/*.test.js",
+    "bundle": "npm run compile && node scripts/bundle.mjs",
+    "vscode:prepublish": "npm run bundle"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "TraceGraph runs the Python file you are viewing."
+    }
+  }
+}

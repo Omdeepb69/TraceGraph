@@ -1,0 +1,6 @@
+src/**
+scripts/**
+node_modules/**
+dist/test/**
+**/*.map
+tsconfig.json
